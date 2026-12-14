@@ -424,3 +424,15 @@ table.data th { background: var(--yellow-20); font-size: .8rem; text-transform: 
   background: var(--yellow);
   color: var(--ink);
 }
+
+/* CoCo help page: message only, no form. */
+.coco-help-message { margin: 4px 0; font-size: 1.15rem; text-align: center; }
+.coco-help-link {
+  color: var(--red);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.coco-help-link:hover,
+.coco-help-link:focus-visible { color: #c4181c; }

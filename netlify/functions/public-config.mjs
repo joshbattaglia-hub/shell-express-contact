@@ -30,6 +30,9 @@ export async function handler(event) {
           sitePickerEnabled: !!survey.sitePickerEnabled,
           phoneNumber: settings.phoneNumber || survey.phoneNumber,
           contactEmail: settings.contactEmail || survey.contactEmail,
+          // Raw CoCo admin Survey fields, used by the /coco/survey help page (no Settings fallback).
+          surveyPhone: typeof survey.phoneNumber === "string" ? survey.phoneNumber : "",
+          surveyEmail: typeof survey.contactEmail === "string" ? survey.contactEmail : "",
           steps: survey.steps,
         },
       }, origin);

@@ -84,9 +84,14 @@ export default function EnquiryPage() {
           website: hp,
         }),
       });
-      navigate(`${tenantPath(tenant, "/confirm")}?ref=${encodeURIComponent(res.reference)}`, {
-        state: { reference: res.reference },
-      });
+      // CA: don't put the reference in the URL customers see.
+      if (tenant === "ca") {
+        navigate(tenantPath(tenant, "/confirm"));
+      } else {
+        navigate(`${tenantPath(tenant, "/confirm")}?ref=${encodeURIComponent(res.reference)}`, {
+          state: { reference: res.reference },
+        });
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Submission failed");
     } finally {

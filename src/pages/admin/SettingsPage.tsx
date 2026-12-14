@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { api } from "../../lib/api";
 import { useTenant } from "../../hooks/useTenant";
+import { fromAddressOnly } from "../../lib/emailStatus";
 
 type Settings = {
   fromName: string;
@@ -139,17 +140,26 @@ export default function SettingsPage() {
 
         <div className="card" style={{ background: "var(--yellow-20)", boxShadow: "none" }}>
           <strong>Email provider status</strong>
-          <p className="muted" style={{ marginBottom: 0 }}>
-            {email?.configured
-              ? `Configured: ${email.provider} (from ${email.from})`
-              : email?.hint || "Not configured"}
-          </p>
-          <p className="muted" style={{ fontSize: ".85rem" }}>
-            Later: create a Resend account, verify a domain (DNS records), set
-            <code> RESEND_API_KEY</code> and <code>EMAIL_FROM</code> in Netlify env —
-            or ask IT for Microsoft 365 SMTP (<code>SMTP_HOST/PORT/USER/PASS</code> +
-            <code> EMAIL_FROM</code>). No third-party sign-up was done for this preview.
-          </p>
+          {email?.configured ? (
+            <p className="muted" style={{ marginBottom: 0 }} data-testid="email-status-configured">
+              Email is set up and sending from {fromAddressOnly(email.from) || "the configured address"}
+              {settings.emailEnabled
+                ? ""
+                : ". Email is currently switched off above, so new enquiries are stored without being emailed."}
+            </p>
+          ) : (
+            <>
+              <p className="muted" style={{ marginBottom: 0 }}>
+                {email?.hint || "Not configured"}
+              </p>
+              <p className="muted" style={{ fontSize: ".85rem" }}>
+                Later: create a Resend account, verify a domain (DNS records), set
+                <code> RESEND_API_KEY</code> and <code>EMAIL_FROM</code> in Netlify env —
+                or ask IT for Microsoft 365 SMTP (<code>SMTP_HOST/PORT/USER/PASS</code> +
+                <code> EMAIL_FROM</code>). No third-party sign-up was done for this preview.
+              </p>
+            </>
+          )}
         </div>
 
         <button className="btn btn-primary" type="submit">

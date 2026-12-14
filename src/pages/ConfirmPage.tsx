@@ -24,6 +24,27 @@ export default function ConfirmPage() {
       .catch(() => {});
   }, [tenant]);
 
+  // CA: no reference shown to customers. Reference stays stored, in admin, CSV and the manager email.
+  if (tenant === "ca") {
+    return (
+      <div className="page">
+        <BrandHeader subtitle={headerSubtext} />
+        <section className="hero-card">
+          <div className="steps" aria-label="Progress">
+            <span className="step-pill">1. Topic</span>
+            <span className="step-pill">2. Details</span>
+            <span className="step-pill on">3. Done</span>
+          </div>
+          <h1>Enquiry received</h1>
+          <p>Thanks for contacting, a member of staff will be in touch shortly to assist.</p>
+          <Link className="btn btn-secondary" to={tenantPath(tenant)}>
+            Back to home
+          </Link>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="page">
       <BrandHeader subtitle={headerSubtext} />

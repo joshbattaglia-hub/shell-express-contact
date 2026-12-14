@@ -436,3 +436,4 @@ table.data th { background: var(--yellow-20); font-size: .8rem; text-transform: 
 }
 .coco-help-link:hover,
 .coco-help-link:focus-visible { color: #c4181c; }
+.coco-help-phone { white-space: nowrap; }

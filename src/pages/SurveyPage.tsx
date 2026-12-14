@@ -42,7 +42,7 @@ export default function SurveyPage() {
               p.kind === "text" ? (
                 <span key={i}>{p.text}</span>
               ) : (
-                <a key={i} className="coco-help-link" href={p.href}>
+                <a key={i} className={"coco-help-link" + (p.kind === "phone" ? " coco-help-phone" : "")} href={p.href}>
                   {p.text}
                 </a>
               )
